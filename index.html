@@ -6,7 +6,7 @@
     <title>FastDrop - দ্রুত ও নিরাপদ ফাইল শেয়ারিং</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Hind Siliguri (বাংলা ফন্ট) ও Inter -->
+    <!-- Google Fonts: Hind Siliguri ও Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -21,7 +21,6 @@
         .font-inter {
             font-family: 'Inter', 'Hind Siliguri', sans-serif;
         }
-        /* Smooth Pulse Animation for Plus Button */
         @keyframes softPulse {
             0% { box-shadow: 0 0 0 0 rgba(0, 112, 243, 0.45); }
             70% { box-shadow: 0 0 0 18px rgba(0, 112, 243, 0); }
@@ -30,20 +29,10 @@
         .upload-pulse {
             animation: softPulse 2.2s infinite;
         }
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #F4F7FB;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #CBD5E1;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #94A3B8;
-        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #F4F7FB; }
+        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -51,7 +40,7 @@
     <!-- Toast Notification Container -->
     <div id="toast-container" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-[92%] max-w-md pointer-events-none"></div>
 
-    <!-- Header (Hidden on standalone shared download view) -->
+    <!-- Header -->
     <header id="main-header" class="bg-white border-b border-slate-200 sticky top-0 z-30">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
             <a href="#" onclick="showDashboard(); return false;" class="flex items-center gap-2.5 group">
@@ -60,22 +49,20 @@
                 </div>
                 <div>
                     <h1 class="text-xl font-bold tracking-tight text-slate-900 font-inter leading-none">Fast<span class="text-[#0070F3]">Drop</span></h1>
-                    <p class="text-[11px] text-slate-500 font-medium leading-tight mt-0.5">আনলিমিটেড ফাইল হোস্টিং</p>
+                    <p class="text-[11px] text-slate-500 font-medium leading-tight mt-0.5">ক্লাউড ফাইল হোস্টিং</p>
                 </div>
             </a>
 
             <div class="flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-700 px-3 py-1.5 rounded-full text-xs font-semibold">
                 <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span>সিস্টেম সচল</span>
+                <span>ক্লাউড সচল</span>
             </div>
         </div>
     </header>
 
     <!-- DASHBOARD VIEW -->
     <main id="dashboard-view" class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10">
-        <!-- Hero / Upload Section -->
         <section class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-10 text-center relative overflow-hidden">
-            <!-- Subtle decorative gradient -->
             <div class="absolute -top-24 -right-24 w-64 h-64 bg-blue-100 rounded-full blur-3xl opacity-50 pointer-events-none"></div>
             <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-sky-100 rounded-full blur-3xl opacity-50 pointer-events-none"></div>
 
@@ -86,10 +73,8 @@
                     <span class="text-rose-500 font-medium">(ফটো ও ভিডিও নিষিদ্ধ)</span>
                 </p>
 
-                <!-- Hidden File Input (No custom permission popup, opens directly) -->
                 <input type="file" id="file-input" class="hidden" onchange="handleFileSelect(event)">
 
-                <!-- Prominent Blue Plus (+) Upload Trigger -->
                 <button 
                     type="button"
                     onclick="document.getElementById('file-input').click()"
@@ -100,19 +85,19 @@
                 </button>
 
                 <p class="mt-5 text-sm font-semibold text-[#0070F3]">প্লাস (+) আইকনে ক্লিক করে ফাইল সিলেক্ট করুন</p>
-                <p class="text-xs text-slate-400 mt-1">কোনো পারমিশন ছাড়াই সরাসরি ফাইল ম্যানেজার ওপেন হবে</p>
+                <p class="text-xs text-slate-400 mt-1">ফাইল সরাসরি Firebase ক্লাউডে সেভ হবে</p>
 
-                <!-- Uploading Progress Box (Hidden by default) -->
+                <!-- Uploading Progress Box -->
                 <div id="upload-progress-box" class="hidden mt-8 bg-slate-50 border border-blue-100 rounded-2xl p-4 text-left">
                     <div class="flex items-center justify-between mb-2">
                         <div class="flex items-center gap-2 min-w-0">
                             <i class="fa-solid fa-circle-notch fa-spin text-[#0070F3]"></i>
-                            <span id="upload-status-text" class="text-sm font-semibold text-slate-800 truncate">আপলোড হচ্ছে...</span>
+                            <span id="upload-status-text" class="text-sm font-semibold text-slate-800 truncate">ক্লাউডে আপলোড হচ্ছে...</span>
                         </div>
                         <span id="upload-percent" class="text-sm font-bold text-[#0070F3] font-inter">0%</span>
                     </div>
                     <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
-                        <div id="upload-bar" class="h-full bg-gradient-to-r from-[#0070F3] to-[#38BDF8] rounded-full transition-all duration-75" style="width: 0%"></div>
+                        <div id="upload-bar" class="h-full bg-gradient-to-r from-[#0070F3] to-[#38BDF8] rounded-full transition-all duration-150" style="width: 0%"></div>
                     </div>
                 </div>
             </div>
@@ -125,15 +110,11 @@
                     <h3 class="text-lg sm:text-xl font-bold text-slate-900">আমার আপলোড করা ফাইলসমূহ</h3>
                     <span id="file-count-badge" class="bg-blue-100 text-[#0070F3] text-xs font-bold px-2.5 py-0.5 rounded-full font-inter">0</span>
                 </div>
-                <span class="text-xs text-slate-500 hidden sm:inline">আপনার ব্রাউজারে নিরাপদে সংরক্ষিত</span>
+                <span class="text-xs text-slate-500 hidden sm:inline">ক্লাউডে নিরাপদে সংরক্ষিত</span>
             </div>
 
-            <!-- Files List Container -->
-            <div id="files-list" class="grid gap-3.5">
-                <!-- Dynamic File Cards go here -->
-            </div>
+            <div id="files-list" class="grid gap-3.5"></div>
 
-            <!-- Empty State -->
             <div id="empty-state" class="bg-white border border-dashed border-slate-300 rounded-2xl p-10 text-center hidden">
                 <div class="w-16 h-16 rounded-2xl bg-slate-100 text-slate-400 mx-auto flex items-center justify-center mb-3">
                     <i class="fa-regular fa-folder-open text-2xl"></i>
@@ -146,7 +127,6 @@
 
     <!-- DEDICATED DOWNLOAD PAGE (SHARED VIEW) -->
     <main id="download-view" class="hidden flex-1 flex items-center justify-center px-4 py-10 relative">
-        <!-- Close Button (Only visible when opened by owner via "ভিজিট" button) -->
         <button 
             id="preview-close-btn"
             onclick="closePreview()"
@@ -156,9 +136,7 @@
             <i class="fa-solid fa-xmark text-base"></i>
         </button>
 
-        <!-- Download Card -->
         <div id="download-card-content" class="w-full max-w-md bg-white rounded-3xl border border-slate-200 shadow-xl shadow-slate-200/60 overflow-hidden">
-            <!-- Top MediaFire-style blue strip -->
             <div class="bg-gradient-to-r from-[#0070F3] to-[#0052CC] px-6 py-4 flex items-center justify-between text-white">
                 <div class="flex items-center gap-2">
                     <i class="fa-solid fa-cloud-arrow-down text-lg"></i>
@@ -170,13 +148,11 @@
             </div>
 
             <div class="p-6 sm:p-8 text-center">
-                <!-- Dynamic File Icon Badge -->
                 <div id="dl-file-icon" class="w-20 h-20 rounded-2xl mx-auto flex items-center justify-center text-white text-2xl font-bold shadow-lg mb-5 bg-[#0070F3]">
                     <i class="fa-solid fa-file"></i>
                 </div>
 
-                <!-- File Name & Size -->
-                <h2 id="dl-file-name" class="text-xl sm:text-2xl font-bold text-slate-900 break-all font-inter leading-snug">filename.apk</h2>
+                <h2 id="dl-file-name" class="text-xl sm:text-2xl font-bold text-slate-900 break-all font-inter leading-snug">loading...</h2>
                 
                 <div class="mt-3 inline-flex items-center gap-3 bg-slate-100 border border-slate-200 rounded-full px-4 py-1.5 text-sm text-slate-700 font-medium">
                     <span><i class="fa-solid fa-hard-drive text-[#0070F3] mr-1"></i> সাইজ: <strong id="dl-file-size" class="font-inter text-slate-900">0.00 MB</strong></span>
@@ -184,35 +160,33 @@
                     <span id="dl-file-ext" class="font-inter font-bold text-[#0070F3]">FILE</span>
                 </div>
 
-                <!-- Safe badge -->
                 <div class="mt-5 flex items-center justify-center gap-1.5 text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl py-2 px-3">
                     <i class="fa-solid fa-circle-check"></i>
-                    <span>নিরাপদ ফাইল • সরাসরি ডাউনলোডের জন্য প্রস্তুত</span>
+                    <span>নিরাপদ ক্লাউড ফাইল • সরাসরি ডাউনলোডের জন্য প্রস্তুত</span>
                 </div>
 
-                <!-- Big Blue Download Button -->
-                <button 
+                <a 
                     id="dl-action-btn"
-                    onclick="triggerActualDownload()"
+                    href="#"
+                    target="_blank"
+                    download
                     class="mt-6 w-full py-4 px-6 rounded-2xl bg-[#0070F3] hover:bg-[#0052CC] text-white font-bold text-lg shadow-lg shadow-blue-500/30 flex items-center justify-center gap-3 transition-all duration-150 active:scale-[0.98] cursor-pointer"
                 >
                     <i class="fa-solid fa-download text-xl"></i>
                     <span>ডাউনলোড করুন</span>
-                </button>
+                </a>
 
                 <p class="text-[11px] text-slate-400 mt-4">ডাউনলোড বাটনে ক্লিক করলে ফাইলটি সরাসরি আপনার ডিভাইসে সেভ হবে।</p>
             </div>
         </div>
 
-        <!-- Missing File Notice (Shown if opened on another browser/device without the file in local IndexedDB) -->
         <div id="download-missing-card" class="hidden w-full max-w-md bg-white rounded-3xl border border-slate-200 shadow-xl p-6 sm:p-8 text-center">
             <div class="w-16 h-16 rounded-2xl bg-amber-100 text-amber-600 mx-auto flex items-center justify-center mb-4">
                 <i class="fa-solid fa-triangle-exclamation text-3xl"></i>
             </div>
             <h2 class="text-xl font-bold text-slate-900 mb-2">ফাইলটি পাওয়া যায়নি</h2>
             <p class="text-sm text-slate-600 leading-relaxed mb-5">
-                এই ডেমো ওয়েবসাইটটি ফাইলগুলো শুধুমাত্র আপলোডকারীর ব্রাউজারের লোকাল স্টোরেজে (IndexedDB) সংরক্ষণ করে। 
-                অন্য কোনো মোবাইল বা ব্রাউজার থেকে সবার জন্য লাইভ ডাউনলোড চালু করতে <strong>Firebase Storage</strong> বা <strong>Cloudflare R2</strong>-এর মতো ক্লাউড সার্ভার যুক্ত করতে হবে।
+                দুঃখিত, এই লিংকের ফাইলটি ক্লাউড থেকে ডিলিট করা হয়েছে অথবা লিংকটি সঠিক নয়।
             </p>
             <button onclick="showDashboard()" class="w-full py-3 rounded-xl bg-[#0070F3] hover:bg-[#0052CC] text-white font-semibold transition">
                 হোম পেজে ফিরে যান
@@ -227,10 +201,9 @@
                 <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center mb-3">
                     <i class="fa-solid fa-check text-3xl"></i>
                 </div>
-                <h3 class="text-xl font-bold text-slate-900">আপলোড সফল হয়েছে!</h3>
+                <h3 class="text-xl font-bold text-slate-900">ক্লাউডে আপলোড সফল!</h3>
                 <p id="modal-file-meta" class="text-sm text-slate-500 mt-1 font-inter truncate px-2">app.apk • 12.5 MB</p>
 
-                <!-- Share Link Box -->
                 <div class="mt-5 text-left">
                     <label class="text-xs font-semibold text-slate-600 mb-1.5 block">আপনার শেয়ারযোগ্য লাইভ লিংক:</label>
                     <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl p-2">
@@ -241,7 +214,6 @@
                     </div>
                 </div>
 
-                <!-- Actions -->
                 <div class="mt-6 grid grid-cols-2 gap-3">
                     <button onclick="closeSuccessModal()" class="py-3 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 font-semibold text-sm transition">
                         বন্ধ করুন
@@ -255,94 +227,37 @@
         </div>
     </div>
 
-    <!-- Footer -->
     <footer id="main-footer" class="py-5 text-center text-xs text-slate-400 border-t border-slate-200/70 bg-white">
-        <p>© 2026 <strong class="font-inter text-slate-600">FastDrop</strong> • দ্রুত, সহজ ও নিরাপদ ফাইল শেয়ারিং প্ল্যাটফর্ম</p>
+        <p>© 2026 <strong class="font-inter text-slate-600">FastDrop</strong> • দ্রুত, সহজ ও নিরাপদ ক্লাউড ফাইল শেয়ারিং</p>
     </footer>
 
-    <script>
-        // ==========================================
-        // IndexedDB Setup for Real File Blob Storage
-        // ==========================================
-        const DB_NAME = 'FastDropDB';
-        const DB_VERSION = 1;
-        const STORE_NAME = 'files';
-        let db = null;
-        let currentDownloadFile = null; // Currently viewed file in download view
+    <!-- Firebase SDK & App Script (ES Module) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getStorage, ref, uploadBytesResumable, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+        import { getFirestore, collection, doc, setDoc, getDoc, getDocs, deleteDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-        function initDB() {
-            return new Promise((resolve, reject) => {
-                const request = indexedDB.open(DB_NAME, DB_VERSION);
-                request.onupgradeneeded = (e) => {
-                    const database = e.target.result;
-                    if (!database.objectStoreNames.contains(STORE_NAME)) {
-                        database.createObjectStore(STORE_NAME, { keyPath: 'id' });
-                    }
-                };
-                request.onsuccess = (e) => {
-                    db = e.target.result;
-                    resolve(db);
-                };
-                request.onerror = (e) => {
-                    console.error('IndexedDB error:', e);
-                    reject(e);
-                };
-            });
-        }
+        // Your Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyBF-ETMzqnRKNMhtBtDNLfi4luIiOANc9k",
+            authDomain: "bd-soop.firebaseapp.com",
+            projectId: "bd-soop",
+            storageBucket: "bd-soop.firebasestorage.app",
+            messagingSenderId: "815731916859",
+            appId: "1:815731916859:web:469bd95074b13959d79c1e"
+        };
 
-        function saveFileToDB(fileRecord) {
-            return new Promise((resolve, reject) => {
-                const tx = db.transaction([STORE_NAME], 'readwrite');
-                const store = tx.objectStore(STORE_NAME);
-                const req = store.put(fileRecord);
-                req.onsuccess = () => resolve(true);
-                req.onerror = (e) => reject(e);
-            });
-        }
-
-        function getAllFilesFromDB() {
-            return new Promise((resolve, reject) => {
-                const tx = db.transaction([STORE_NAME], 'readonly');
-                const store = tx.objectStore(STORE_NAME);
-                const req = store.getAll();
-                req.onsuccess = () => {
-                    const list = req.result || [];
-                    list.sort((a, b) => b.createdAt - a.createdAt);
-                    resolve(list);
-                };
-                req.onerror = (e) => reject(e);
-            });
-        }
-
-        function getFileByIdFromDB(id) {
-            return new Promise((resolve, reject) => {
-                const tx = db.transaction([STORE_NAME], 'readonly');
-                const store = tx.objectStore(STORE_NAME);
-                const req = store.get(id);
-                req.onsuccess = () => resolve(req.result || null);
-                req.onerror = (e) => reject(e);
-            });
-        }
-
-        function deleteFileFromDB(id) {
-            return new Promise((resolve, reject) => {
-                const tx = db.transaction([STORE_NAME], 'readwrite');
-                const store = tx.objectStore(STORE_NAME);
-                const req = store.delete(id);
-                req.onsuccess = () => resolve(true);
-                req.onerror = (e) => reject(e);
-            });
-        }
+        const app = initializeApp(firebaseConfig);
+        const storage = getStorage(app);
+        const db = getFirestore(app);
+        const COLLECTION_NAME = "fastdrop_files";
 
         // ==========================================
         // Utility Functions
         // ==========================================
         function formatBytesToMB(bytes) {
             const mb = bytes / (1024 * 1024);
-            if (mb < 0.01) {
-                return (bytes / 1024).toFixed(1) + ' KB';
-            }
-            return mb.toFixed(2) + ' MB';
+            return mb < 0.01 ? (bytes / 1024).toFixed(1) + ' KB' : mb.toFixed(2) + ' MB';
         }
 
         function getFileExtension(filename) {
@@ -371,27 +286,23 @@
             return `${base}#file=${id}`;
         }
 
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, (m) => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[m]));
+        }
+
         function showToast(message, type = 'info') {
             const container = document.getElementById('toast-container');
-            const colors = {
-                success: 'bg-emerald-600 text-white',
-                error: 'bg-rose-600 text-white',
-                info: 'bg-slate-900 text-white'
-            };
-            const icons = {
-                success: 'fa-circle-check',
-                error: 'fa-circle-exclamation',
-                info: 'fa-circle-info'
-            };
+            const colors = { success: 'bg-emerald-600 text-white', error: 'bg-rose-600 text-white', info: 'bg-slate-900 text-white' };
+            const icons = { success: 'fa-circle-check', error: 'fa-circle-exclamation', info: 'fa-circle-info' };
 
             const toast = document.createElement('div');
             toast.className = `${colors[type]} px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-sm font-medium pointer-events-auto transition-all duration-300 transform -translate-y-2 opacity-0`;
             toast.innerHTML = `<i class="fa-solid ${icons[type]} text-base shrink-0"></i><span>${message}</span>`;
 
             container.appendChild(toast);
-            requestAnimationFrame(() => {
-                toast.classList.remove('-translate-y-2', 'opacity-0');
-            });
+            requestAnimationFrame(() => toast.classList.remove('-translate-y-2', 'opacity-0'));
 
             setTimeout(() => {
                 toast.classList.add('opacity-0', '-translate-y-2');
@@ -399,50 +310,50 @@
             }, 3200);
         }
 
-        function copyTextSafe(text) {
-            const input = document.createElement('textarea');
-            input.value = text;
-            document.body.appendChild(input);
-            input.select();
-            try {
-                document.execCommand('copy');
+        window.copyTextSafe = function(text) {
+            navigator.clipboard.writeText(text).then(() => {
                 showToast('লিংক সফলভাবে কপি হয়েছে!', 'success');
-            } catch (err) {
-                showToast('কপি করা যায়নি, ম্যানুয়ালি কপি করুন।', 'error');
-            }
-            document.body.removeChild(input);
-        }
+            }).catch(() => {
+                const input = document.createElement('textarea');
+                input.value = text;
+                document.body.appendChild(input);
+                input.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('লিংক সফলভাবে কপি হয়েছে!', 'success');
+                } catch (err) {
+                    showToast('কপি করা যায়নি, ম্যানুয়ালি কপি করুন।', 'error');
+                }
+                document.body.removeChild(input);
+            });
+        };
 
         // ==========================================
-        // File Upload & Photo/Video Filtering
+        // File Upload to Firebase Storage
         // ==========================================
-        const BLOCKED_EXTENSIONS = [
-            'jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp', 'svg', 'heic', 'ico', 'tiff',
-            'mp4', 'mkv', 'avi', 'mov', 'wmv', 'flv', 'webm', '3gp', 'm4v', 'mpeg'
-        ];
+        const BLOCKED_EXTENSIONS = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp', 'svg', 'heic', 'ico', 'tiff', 'mp4', 'mkv', 'avi', 'mov', 'wmv', 'flv', 'webm', '3gp', 'm4v', 'mpeg'];
 
         function isPhotoOrVideo(file) {
             const mime = (file.type || '').toLowerCase();
-            if (mime.startsWith('image/') || mime.startsWith('video/')) {
-                return true;
-            }
-            const ext = getFileExtension(file.name).toLowerCase();
-            return BLOCKED_EXTENSIONS.includes(ext);
+            if (mime.startsWith('image/') || mime.startsWith('video/')) return true;
+            return BLOCKED_EXTENSIONS.includes(getFileExtension(file.name).toLowerCase());
         }
 
-        async function handleFileSelect(event) {
+        window.handleFileSelect = function(event) {
             const input = event.target;
             const file = input.files[0];
             if (!file) return;
 
-            // Block photos and videos
             if (isPhotoOrVideo(file)) {
                 showToast('ফটো বা ভিডিও আপলোড করা যাবে না! শুধুমাত্র APK, ZIP, AWP বা অন্যান্য ফাইল আপলোড করুন।', 'error');
                 input.value = '';
                 return;
             }
 
-            // Show ~1 second smooth uploading animation
+            const fileId = generateId();
+            const storagePath = `files/${fileId}_${file.name}`;
+            const storageRef = ref(storage, storagePath);
+
             const progressBox = document.getElementById('upload-progress-box');
             const progressBar = document.getElementById('upload-bar');
             const progressPercent = document.getElementById('upload-percent');
@@ -453,118 +364,128 @@
             progressBar.style.width = '0%';
             progressPercent.textContent = '0%';
 
-            const startTime = Date.now();
-            const duration = 1000; // 1 second upload animation
+            const uploadTask = uploadBytesResumable(storageRef, file);
 
-            await new Promise((resolve) => {
-                const timer = setInterval(() => {
-                    const elapsed = Date.now() - startTime;
-                    const percent = Math.min(100, Math.round((elapsed / duration) * 100));
+            uploadTask.on('state_changed',
+                (snapshot) => {
+                    const percent = Math.round((snapshot.bytesTransferred / snapshot.totalBytes) * 100);
                     progressBar.style.width = percent + '%';
                     progressPercent.textContent = percent + '%';
-                    if (percent >= 100) {
-                        clearInterval(timer);
-                        resolve();
+                },
+                (error) => {
+                    console.error("Upload error:", error);
+                    progressBox.classList.add('hidden');
+                    input.value = '';
+                    showToast('আপলোড ব্যর্থ হয়েছে! Firebase Storage রুলস চেক করুন।', 'error');
+                },
+                async () => {
+                    try {
+                        const downloadURL = await getDownloadURL(uploadTask.snapshot.ref);
+                        const fileRecord = {
+                            id: fileId,
+                            name: file.name,
+                            size: file.size,
+                            ext: getFileExtension(file.name),
+                            storagePath: storagePath,
+                            downloadURL: downloadURL,
+                            createdAt: Date.now()
+                        };
+
+                        await setDoc(doc(db, COLLECTION_NAME, fileId), fileRecord);
+                        progressBox.classList.add('hidden');
+                        input.value = '';
+                        await renderFilesList();
+                        openSuccessModal(fileRecord);
+                    } catch (err) {
+                        console.error("Firestore save error:", err);
+                        progressBox.classList.add('hidden');
+                        input.value = '';
+                        showToast('ডাটাবেসে তথ্য সেভ করতে সমস্যা হয়েছে!', 'error');
                     }
-                }, 30);
-            });
-
-            // Save real Blob to IndexedDB
-            const fileRecord = {
-                id: generateId(),
-                name: file.name,
-                size: file.size,
-                type: file.type || 'application/octet-stream',
-                ext: getFileExtension(file.name),
-                blob: file,
-                createdAt: Date.now()
-            };
-
-            try {
-                await saveFileToDB(fileRecord);
-                progressBox.classList.add('hidden');
-                input.value = '';
-                await renderFilesList();
-                openSuccessModal(fileRecord);
-            } catch (err) {
-                progressBox.classList.add('hidden');
-                input.value = '';
-                showToast('ফাইলটি সেভ করতে সমস্যা হয়েছে। পর্যাপ্ত স্টোরেজ আছে কি না দেখুন।', 'error');
-            }
-        }
+                }
+            );
+        };
 
         // ==========================================
-        // Render Dashboard Files List
+        // Render Files List from Firestore
         // ==========================================
         async function renderFilesList() {
             const listEl = document.getElementById('files-list');
             const emptyEl = document.getElementById('empty-state');
             const countBadge = document.getElementById('file-count-badge');
 
-            const files = await getAllFilesFromDB();
-            countBadge.textContent = files.length;
+            try {
+                const q = query(collection(db, COLLECTION_NAME), orderBy("createdAt", "desc"));
+                const querySnapshot = await getDocs(q);
+                const files = [];
+                querySnapshot.forEach((docSnap) => files.push(docSnap.data()));
 
-            if (files.length === 0) {
-                listEl.innerHTML = '';
-                emptyEl.classList.remove('hidden');
-                return;
-            }
+                countBadge.textContent = files.length;
 
-            emptyEl.classList.add('hidden');
-            listEl.innerHTML = files.map((file) => {
-                const badge = getFileBadgeStyle(file.ext);
-                const sizeLabel = formatBytesToMB(file.size);
-                const timeLabel = new Date(file.createdAt).toLocaleString('bn-BD', {
-                    hour: '2-digit',
-                    minute: '2-digit',
-                    day: 'numeric',
-                    month: 'short'
-                });
-                const shareUrl = buildShareUrl(file.id);
+                if (files.length === 0) {
+                    listEl.innerHTML = '';
+                    emptyEl.classList.remove('hidden');
+                    return;
+                }
 
-                return `
-                <article class="bg-white border border-slate-200 hover:border-blue-300 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs transition">
-                    <div class="flex items-center gap-3.5 min-w-0">
-                        <div class="w-12 h-12 rounded-xl ${badge.bg} text-white flex flex-col items-center justify-center shrink-0 shadow-sm">
-                            <i class="${badge.icon} text-lg leading-none"></i>
-                            <span class="text-[9px] font-bold font-inter mt-0.5">${badge.label}</span>
-                        </div>
-                        <div class="min-w-0">
-                            <h4 class="font-semibold text-slate-900 text-sm sm:text-base font-inter truncate" title="${escapeHtml(file.name)}">${escapeHtml(file.name)}</h4>
-                            <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-slate-500 mt-0.5">
-                                <span class="font-semibold text-[#0070F3] font-inter">${sizeLabel}</span>
-                                <span>•</span>
-                                <span>${timeLabel}</span>
+                emptyEl.classList.add('hidden');
+                listEl.innerHTML = files.map((file) => {
+                    const badge = getFileBadgeStyle(file.ext);
+                    const sizeLabel = formatBytesToMB(file.size);
+                    const timeLabel = new Date(file.createdAt).toLocaleString('bn-BD', {
+                        hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short'
+                    });
+                    const shareUrl = buildShareUrl(file.id);
+
+                    return `
+                    <article class="bg-white border border-slate-200 hover:border-blue-300 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs transition">
+                        <div class="flex items-center gap-3.5 min-w-0">
+                            <div class="w-12 h-12 rounded-xl ${badge.bg} text-white flex flex-col items-center justify-center shrink-0 shadow-sm">
+                                <i class="${badge.icon} text-lg leading-none"></i>
+                                <span class="text-[9px] font-bold font-inter mt-0.5">${badge.label}</span>
+                            </div>
+                            <div class="min-w-0">
+                                <h4 class="font-semibold text-slate-900 text-sm sm:text-base font-inter truncate" title="${escapeHtml(file.name)}">${escapeHtml(file.name)}</h4>
+                                <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-slate-500 mt-0.5">
+                                    <span class="font-semibold text-[#0070F3] font-inter">${sizeLabel}</span>
+                                    <span>•</span>
+                                    <span>${timeLabel}</span>
+                                </div>
                             </div>
                         </div>
-                    </div>
 
-                    <div class="flex items-center gap-2 shrink-0">
-                        <button onclick="copyTextSafe('${shareUrl}')" class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer">
-                            <i class="fa-regular fa-copy"></i> কপি লিংক
-                        </button>
-                        <button onclick="openPreview('${file.id}')" class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-[#0070F3] hover:bg-[#0052CC] text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer">
-                            <i class="fa-solid fa-eye"></i> ভিজিট
-                        </button>
-                        <button onclick="deleteFile('${file.id}')" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold flex items-center justify-center gap-1 transition cursor-pointer" title="ডিলিট করুন">
-                            <i class="fa-solid fa-trash-can"></i>
-                        </button>
-                    </div>
-                </article>`;
-            }).join('');
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button onclick="copyTextSafe('${shareUrl}')" class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer">
+                                <i class="fa-regular fa-copy"></i> কপি লিংক
+                            </button>
+                            <button onclick="openPreview('${file.id}')" class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-[#0070F3] hover:bg-[#0052CC] text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer">
+                                <i class="fa-solid fa-eye"></i> ভিজিট
+                            </button>
+                            <button onclick="deleteFile('${file.id}', '${escapeHtml(file.storagePath)}')" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold flex items-center justify-center gap-1 transition cursor-pointer" title="ডিলিট করুন">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </div>
+                    </article>`;
+                }).join('');
+            } catch (err) {
+                console.error("Load files error:", err);
+                showToast('ফাইল তালিকা লোড করতে সমস্যা হয়েছে। Firestore রুলস চেক করুন।', 'error');
+            }
         }
 
-        function escapeHtml(str) {
-            return String(str).replace(/[&<>"']/g, (m) => ({
-                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-            }[m]));
-        }
-
-        async function deleteFile(id) {
-            await deleteFileFromDB(id);
-            showToast('ফাইলটি ডিলিট করা হয়েছে।', 'info');
-            await renderFilesList();
-        }
+        window.deleteFile = async function(id, storagePath) {
+            try {
+                if (storagePath) {
+                    const storageRef = ref(storage, storagePath);
+                    await deleteObject(storageRef).catch(() => {});
+                }
+                await deleteDoc(doc(db, COLLECTION_NAME, id));
+                showToast('ফাইলটি ক্লাউড থেকে ডিলিট করা হয়েছে।', 'info');
+                await renderFilesList();
+            } catch (err) {
+                showToast('ফাইল ডিলিট করতে সমস্যা হয়েছে।', 'error');
+            }
+        };
 
         // ==========================================
         // Success Modal
@@ -575,24 +496,24 @@
             document.getElementById('modal-share-link').value = shareUrl;
             document.getElementById('modal-visit-btn').onclick = () => {
                 closeSuccessModal();
-                openPreview(file.id);
+                window.openPreview(file.id);
             };
             document.getElementById('success-modal').classList.remove('hidden');
         }
 
-        function closeSuccessModal() {
+        window.closeSuccessModal = function() {
             document.getElementById('success-modal').classList.add('hidden');
-        }
+        };
 
-        function copyModalLink() {
+        window.copyModalLink = function() {
             const val = document.getElementById('modal-share-link').value;
-            copyTextSafe(val);
-        }
+            window.copyTextSafe(val);
+        };
 
         // ==========================================
-        // View Switching (Dashboard vs Download Page)
+        // View Switching & Download Page
         // ==========================================
-        function showDashboard() {
+        window.showDashboard = function() {
             if (window.location.hash) {
                 history.replaceState(null, null, window.location.pathname + window.location.search);
             }
@@ -601,19 +522,16 @@
             document.getElementById('dashboard-view').classList.remove('hidden');
             document.getElementById('download-view').classList.add('hidden');
             document.getElementById('preview-close-btn').classList.add('hidden');
-            currentDownloadFile = null;
-        }
+        };
 
-        // Called when owner clicks "ভিজিট" (shows Close button)
-        async function openPreview(fileId) {
+        window.openPreview = async function(fileId) {
             await showDownloadView(fileId, true);
-        }
+        };
 
-        function closePreview() {
-            showDashboard();
-        }
+        window.closePreview = function() {
+            window.showDashboard();
+        };
 
-        // Shared Download View (isOwnerPreview = true shows Close button, false hides Close button)
         async function showDownloadView(fileId, isOwnerPreview = false) {
             document.getElementById('main-header').classList.add('hidden');
             document.getElementById('main-footer').classList.add('hidden');
@@ -621,81 +539,62 @@
             document.getElementById('download-view').classList.remove('hidden');
 
             const closeBtn = document.getElementById('preview-close-btn');
-            if (isOwnerPreview) {
-                closeBtn.classList.remove('hidden');
-            } else {
-                closeBtn.classList.add('hidden');
-            }
+            isOwnerPreview ? closeBtn.classList.remove('hidden') : closeBtn.classList.add('hidden');
 
-            const file = await getFileByIdFromDB(fileId);
             const cardEl = document.getElementById('download-card-content');
             const missingEl = document.getElementById('download-missing-card');
 
-            if (!file) {
+            try {
+                const docSnap = await getDoc(doc(db, COLLECTION_NAME, fileId));
+                if (!docSnap.exists()) {
+                    cardEl.classList.add('hidden');
+                    missingEl.classList.remove('hidden');
+                    return;
+                }
+
+                const file = docSnap.data();
+                missingEl.classList.add('hidden');
+                cardEl.classList.remove('hidden');
+
+                const badge = getFileBadgeStyle(file.ext);
+                const iconBox = document.getElementById('dl-file-icon');
+                iconBox.className = `w-20 h-20 rounded-2xl mx-auto flex flex-col items-center justify-center text-white font-bold shadow-lg mb-5 ${badge.bg}`;
+                iconBox.innerHTML = `<i class="${badge.icon} text-3xl"></i>`;
+
+                document.getElementById('dl-file-name').textContent = file.name;
+                document.getElementById('dl-file-size').textContent = formatBytesToMB(file.size);
+                document.getElementById('dl-file-ext').textContent = file.ext;
+
+                const dlBtn = document.getElementById('dl-action-btn');
+                dlBtn.href = file.downloadURL;
+                dlBtn.setAttribute('download', file.name);
+            } catch (err) {
                 cardEl.classList.add('hidden');
                 missingEl.classList.remove('hidden');
-                currentDownloadFile = null;
-                return;
             }
-
-            currentDownloadFile = file;
-            missingEl.classList.add('hidden');
-            cardEl.classList.remove('hidden');
-
-            const badge = getFileBadgeStyle(file.ext);
-            const iconBox = document.getElementById('dl-file-icon');
-            iconBox.className = `w-20 h-20 rounded-2xl mx-auto flex flex-col items-center justify-center text-white font-bold shadow-lg mb-5 ${badge.bg}`;
-            iconBox.innerHTML = `<i class="${badge.icon} text-3xl"></i>`;
-
-            document.getElementById('dl-file-name').textContent = file.name;
-            document.getElementById('dl-file-size').textContent = formatBytesToMB(file.size);
-            document.getElementById('dl-file-ext').textContent = file.ext;
-        }
-
-        // Trigger real browser download of the stored Blob
-        function triggerActualDownload() {
-            if (!currentDownloadFile || !currentDownloadFile.blob) {
-                showToast('ডাউনলোড করার মতো ফাইল পাওয়া যায়নি।', 'error');
-                return;
-            }
-            const url = URL.createObjectURL(currentDownloadFile.blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = currentDownloadFile.name;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            setTimeout(() => URL.revokeObjectURL(url), 1000);
-            showToast(`ডাউনলোড শুরু হয়েছে: ${currentDownloadFile.name}`, 'success');
         }
 
         // ==========================================
-        // Hash Routing Check on Load & Change
+        // Routing
         // ==========================================
         async function checkRoute() {
             const hash = window.location.hash;
             if (hash && hash.startsWith('#file=')) {
                 const fileId = hash.replace('#file=', '').trim();
                 if (fileId) {
-                    // Direct link access -> NO Close button
                     await showDownloadView(fileId, false);
                     return;
                 }
             }
-            showDashboard();
+            window.showDashboard();
         }
 
         window.addEventListener('hashchange', checkRoute);
 
-        window.onload = async function () {
-            try {
-                await initDB();
-                await renderFilesList();
-                await checkRoute();
-            } catch (e) {
-                showToast('ব্রাউজার স্টোরেজ চালু করতে সমস্যা হয়েছে।', 'error');
-            }
-        };
+        window.addEventListener('load', async () => {
+            await renderFilesList();
+            await checkRoute();
+        });
     </script>
 </body>
 </html>
